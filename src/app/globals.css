@@ -1,26 +1,114 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #f6f7fb;
+  --bg-2: #eef1f8;
+  --surface: #ffffff;
+  --surface-2: #f1f4fa;
+  --ink: #0f1420;
+  --muted: #5b6478;
+  --faint: #8b95a9;
+  --line: rgba(15, 20, 32, 0.09);
+  --line-2: rgba(15, 20, 32, 0.16);
+  --accent: #2f45ff;
+  --accent-soft: rgba(47, 69, 255, 0.1);
+  --accent-ink: #ffffff;
+  --teal: #0d9488;
+  --ok: #16a34a;
+  --signal: #d97706;
+  --str: #0f766e;
+  --key: #6d28d9;
+}
+
+.dark {
+  --bg: #0a0d14;
+  --bg-2: #0e121b;
+  --surface: #121722;
+  --surface-2: #182030;
+  --ink: #e8ebf2;
+  --muted: #97a2b6;
+  --faint: #687389;
+  --line: #222a3a;
+  --line-2: #2d3749;
+  --accent: #7d8cff;
+  --accent-soft: rgba(125, 140, 255, 0.14);
+  --accent-ink: #0a0d14;
+  --teal: #2dd4bf;
+  --ok: #4cc38a;
+  --signal: #f2b25c;
+  --str: #7fd4c1;
+  --key: #c3a6ff;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-bg: var(--bg);
+  --color-bg-2: var(--bg-2);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-line-2: var(--line-2);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-ink: var(--accent-ink);
+  --color-teal: var(--teal);
+  --color-ok: var(--ok);
+  --color-signal: var(--signal);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  transition: background-color 0.25s ease, color 0.25s ease;
+  overflow-x: hidden;
+}
+
+.hero-mesh {
+  background-image:
+    radial-gradient(at 14% 18%, rgba(20, 184, 166, 0.18) 0px, transparent 52%),
+    radial-gradient(at 85% 15%, rgba(47, 69, 255, 0.22) 0px, transparent 52%),
+    radial-gradient(at 78% 78%, rgba(245, 158, 11, 0.14) 0px, transparent 48%),
+    radial-gradient(at 22% 82%, rgba(99, 102, 241, 0.14) 0px, transparent 50%);
+}
+
+.dark .hero-mesh {
+  background-image:
+    radial-gradient(at 14% 18%, rgba(45, 212, 191, 0.12) 0px, transparent 52%),
+    radial-gradient(at 85% 15%, rgba(125, 140, 255, 0.16) 0px, transparent 52%),
+    radial-gradient(at 78% 78%, rgba(242, 178, 92, 0.08) 0px, transparent 48%),
+    radial-gradient(at 22% 82%, rgba(99, 102, 241, 0.1) 0px, transparent 50%);
+}
+
+.dot-grid {
+  background-image: radial-gradient(var(--line-2) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.text-stroke-marquee {
+  -webkit-text-stroke: 1.5px var(--line-2);
+  color: transparent;
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee-scroll 28s linear infinite;
 }
